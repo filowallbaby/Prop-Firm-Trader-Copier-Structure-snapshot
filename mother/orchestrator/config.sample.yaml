@@ -1,0 +1,28 @@
+# Nome della madre nei log, facoltativo
+vps_id: mother
+
+# Conto master da monitorare: le sue operazioni vengono copiate dalle figlie
+# Nel path usare / invece di \, che tra virgolette doppie viene letta come escape
+# Il simbolo va scritto esattamente come lo chiama il broker del master
+master:
+  login: 11111111
+  password: "your_password_here"
+  server: "MasterBroker-Server"
+  path: "C:/MT5_Master/terminal64.exe"
+  symbol: "XAUUSD"
+
+# Porta a cui si collegano le VPS figlie, da indicare in mother_url nel loro config
+websocket_port: 8765
+
+# Porta della REST API e della dashboard (http://IP_MADRE:8080/dashboard)
+api_port: 8080
+
+# Ogni quanti secondi leggere le posizioni del master
+check_interval: 0.5
+
+# Un token per ogni VPS figlia, da generare con python generate_tokens.py
+# Con la lista vuota l'autenticazione è disattivata
+auth_tokens:
+  - "child_1_token_change_me"
+  - "child_2_token_change_me"
+  - "child_3_token_change_me"

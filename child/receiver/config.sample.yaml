@@ -1,0 +1,34 @@
+# Nome univoco di questa figlia: la madre tiene una sola connessione per vps_id
+vps_id: child_1
+
+# Indirizzo della madre, con la porta websocket_port del suo config
+mother_url: "ws://IP_MADRE:8765"
+
+# Uno dei token elencati in auth_tokens nel config della madre
+auth_token: "your_auth_token_here"
+
+# Ogni quanti secondi inviare lo stato delle coppie alla madre
+status_interval: 5
+
+# Ogni conto usa un terminal64.exe diverso. Nei percorsi tra virgolette doppie usa /.
+
+pairs:
+  - pair_id: pair_1
+
+    # (1000 * 10) / 100000 = 0.1: per un lotto sul prop il broker ne apre 0.1 in senso opposto.
+    recovery_amount: 1000
+    challenge_amount: 100000
+
+    # Il prop copia volume, take profit e stop loss del master.
+    prop_login: 12345678
+    prop_password: "your_prop_password"
+    prop_server: "PropFirm-Server"
+    prop_path: "C:/MT5_Prop1/terminal64.exe"
+    prop_symbol: "XAUUSD"
+
+    # Sul broker il take profit del master diventa lo stop loss, e viceversa.
+    broker_login: 87654321
+    broker_password: "your_broker_password"
+    broker_server: "Broker-Server"
+    broker_path: "C:/MT5_Broker1/terminal64.exe"
+    broker_symbol: "XAUUSD"

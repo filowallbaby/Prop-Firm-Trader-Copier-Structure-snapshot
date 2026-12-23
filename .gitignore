@@ -1,0 +1,13 @@
+config.yaml
+*.enc
+*.key
+*.key.bak
+logs/
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+.vscode/
+.idea/

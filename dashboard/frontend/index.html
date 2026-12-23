@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PropTrade Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <header class="header">
+            <div class="header-title">
+                <div class="logo">PT</div>
+                <h1>PropTrade Dashboard</h1>
+            </div>
+            <div class="connection-status" id="connectionStatus">
+                <span class="status-dot offline"></span>
+                <span>Disconnected</span>
+            </div>
+        </header>
+
+        <section class="summary-grid" id="summarySection">
+            <div class="card summary-card">
+                <div class="card-icon icon-vps">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <span class="card-value" id="vpsOnline">0/0</span>
+                    <span class="card-label">VPS Online</span>
+                </div>
+            </div>
+            <div class="card summary-card">
+                <div class="card-icon icon-signals">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <span class="card-value" id="activeSignals">0</span>
+                    <span class="card-label">Active Signals</span>
+                </div>
+            </div>
+            <div class="card summary-card">
+                <div class="card-icon icon-prop">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="1" x2="12" y2="23"></line>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <span class="card-value" id="propProfit">$0.00</span>
+                    <span class="card-label">Prop Profit</span>
+                </div>
+            </div>
+            <div class="card summary-card">
+                <div class="card-icon icon-broker">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <span class="card-value" id="brokerProfit">$0.00</span>
+                    <span class="card-label">Broker Profit</span>
+                </div>
+            </div>
+            <div class="card summary-card highlight">
+                <div class="card-icon icon-net">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <span class="card-value" id="netProfit">$0.00</span>
+                    <span class="card-label">Net Profit</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="vps-section">
+            <div class="section-header">
+                <h2>VPS Status</h2>
+                <span class="section-badge" id="vpsBadge">0 online</span>
+            </div>
+            <div class="vps-grid" id="vpsGrid">
+                <div class="empty-state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="empty-icon">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                    </svg>
+                    <p>No VPS connected</p>
+                    <span class="empty-hint">Waiting for child VPS connections...</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="positions-section">
+            <div class="section-header">
+                <h2>Open Positions</h2>
+                <span class="section-badge" id="positionsBadge">0 positions</span>
+            </div>
+            <div class="table-container">
+                <table class="positions-table" id="positionsTable">
+                    <thead>
+                        <tr>
+                            <th>VPS</th>
+                            <th>Pair</th>
+                            <th>Account</th>
+                            <th>Type</th>
+                            <th>Symbol</th>
+                            <th>Direction</th>
+                            <th>Volume</th>
+                            <th>Open Price</th>
+                            <th>Current Price</th>
+                            <th>P/L</th>
+                        </tr>
+                    </thead>
+                    <tbody id="positionsBody">
+                        <tr>
+                            <td colspan="10" class="empty-state-cell">
+                                <div class="empty-state-inline">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="empty-icon-small">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                    </svg>
+                                    <span>No open positions</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <span class="footer-brand">PropTrade v1.0</span>
+            <span>Last Update: <span id="lastUpdate">-</span></span>
+        </footer>
+    </div>
+
+    <div class="notification-stack" id="notifications" aria-live="polite"></div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
